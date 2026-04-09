@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Connexion — ÉLEVA{% endblock %}
+{% block content %}
+<div style="max-width:420px;margin:60px auto;padding:0 24px">
+  <form method="post" style="background:white;border:1px solid var(--gris-clair);border-radius:12px;padding:24px">
+    {% csrf_token %}
+    <h1 style="font-family:'Playfair Display',serif;margin-bottom:16px">Connexion</h1>
+    {{ form.as_p }}
+    <button type="submit" style="width:100%;background:var(--noir);color:white;border:none;padding:12px;border-radius:6px">Se connecter</button>
+  </form>
+</div>
+{% endblock %}

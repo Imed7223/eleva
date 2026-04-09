@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Contact — ÉLEVA{% endblock %}
+{% block content %}
+<div style="max-width:900px;margin:50px auto;padding:0 24px">
+  <div style="background:white;border:1px solid var(--gris-clair);border-radius:12px;padding:32px">
+    <h1 style="font-family:'Playfair Display',serif;margin-bottom:12px">Contact & aide</h1>
+    <p style="margin-bottom:24px;color:var(--gris)">Une question sur votre commande, une taille ou une livraison ? Écrivez-nous.</p>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+      <div style="margin-bottom:16px">
+        <label style="display:block;margin-bottom:6px">{{ field.label }}</label>
+        {{ field }}
+      </div>
+      {% endfor %}
+      <button type="submit" style="background:var(--noir);color:white;border:none;padding:12px 18px;border-radius:6px">Envoyer</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

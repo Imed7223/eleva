@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% block title %}Catalogue — ÉLEVA{% endblock %}
+{% block extra_css %}
+<style>
+.main-layout{max-width:1400px;margin:0 auto;padding:24px;display:grid;grid-template-columns:260px 1fr;gap:24px}
+.sidebar{position:sticky;top:90px;height:fit-content}
+.filter-card{background:var(--blanc);border:1px solid var(--gris-clair);border-radius:8px;padding:20px;margin-bottom:16px}
+.filter-title{font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin-bottom:16px}
+.filter-group{display:flex;flex-direction:column;gap:8px}
+.filter-check{display:flex;align-items:center;gap:10px;font-size:14px}
+.products-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+.products-count{font-size:14px;color:var(--gris)}
+.sort-select{border:1px solid var(--gris-clair);border-radius:6px;padding:8px 14px;font-size:13px;background:white}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.product-card{background:white;border-radius:10px;overflow:hidden;border:1px solid var(--gris-clair)}
+.card-img{position:relative;aspect-ratio:3/4;background:linear-gradient(145deg,#f0ebe3,#e0d5c8);display:flex;align-items:center;justify-content:center;font-size:60px}
+.card-badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:500;padding:3px 9px;border-radius:3px}
+.badge-new{background:var(--noir);color:white}
+.badge-promo{background:var(--rouge);color:white}
+.badge-bestseller{background:var(--accent);color:white}
+.card-body{padding:14px}
+.card-brand{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gris);margin-bottom:4px}
+.card-name{font-size:14px;font-weight:500;margin-bottom:8px}
+.card-sizes{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.card-size{font-size:10px;border:1px solid var(--gris-clair);border-radius:3px;padding:2px 6px;color:var(--gris)}
+.card-size.out{text-decoration:line-through;opacity:.5}
+.card-price{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.price-now{font-size:17px;font-weight:500}
+.price-old{font-size:13px;color:var(--gris);text-decoration:line-through}
+.price-save{font-size:12px;color:var(--rouge);font-weight:500}
+.btn-cart{display:block;width:100%;text-align:center;background:var(--noir);color:white;padding:10px;border-radius:6px;font-size:13px;font-weight:500}
+@media(max-width:900px){.main-layout{grid-template-columns:1fr}.sidebar{position:static}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="main-layout">
+  <aside class="sidebar">
+    <form method="get">
+      <div class="filter-card">
+        <div class="filter-title">Catégorie</div>
+        <div class="filter-group">
+          {% for cat in categories %}
+          <label class="filter-check">
+            <input type="checkbox" name="categorie" value="{{ cat.slug }}">
+            {{ cat.nom }}
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="filter-card">
+        <div class="filter-title">Matière</div>
+        <div class="filter-group">
+          {% for mat in matieres %}
+          <label class="filter-check">
+            <input type="checkbox" name="matiere" value="{{ mat.nom }}">
+            {{ mat.nom }}
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="filter-card">
+        <div class="filter-title">Prix max</div>
+        <input type="range" min="20" max="300" name="prix_max" value="{{ request.GET.prix_max|default:'200' }}" oninput="document.getElementById('prixmax').textContent=this.value + '€'">
+        <div id="prixmax" style="margin-top:10px;color:var(--gris)">{{ request.GET.prix_max|default:'200' }}€</div>
+      </div>
+
+      <button style="width:100%;background:var(--noir);color:white;border:none;padding:12px;border-radius:6px">Appliquer les filtres</button>
+    </form>
+  </aside>
+
+  <main>
+    <div class="products-header">
+      <div class="products-count">{{ product_count }} articles</div>
+      <form method="get">
+        <select class="sort-select" name="tri" onchange="this.form.submit()">
+          <option value="popularite">Popularité</option>
+          <option value="prix_croissant">Prix croissant</option>
+          <option value="prix_decroissant">Prix décroissant</option>
+          <option value="nouveautes">Nouveautés</option>
+          <option value="meilleures_notes">Meilleures notes</option>
+          <option value="promotions">Promotions</option>
+        </select>
+      </form>
+    </div>
+
+    <div class="product-grid">
+      {% for produit in produits %}
+      <article class="product-card">
+        <a href="{% url 'shop:produit_detail' produit.slug %}">
+          <div class="card-img">
+            {% if produit.badge %}
+            <div class="card-badge badge-{{ produit.badge }}">
+              {% if produit.badge == 'new' %}Nouveau{% elif produit.badge == 'promo' %}-{{ produit.reduction_pourcent }}%{% else %}Best-seller{% endif %}
+            </div>
+            {% endif %}
+            {{ produit.emoji_placeholder }}
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="card-brand">{{ produit.marque.nom }}</div>
+          <div class="card-name">{{ produit.nom }}</div>
+          <div class="card-sizes">
+            {% for pp in produit.pointures.all|slice:':5' %}
+            <span class="card-size{% if pp.stock == 0 %} out{% endif %}">{{ pp.pointure.valeur }}</span>
+            {% endfor %}
+          </div>
+          <div class="card-price">
+            <span class="price-now">{{ produit.prix }}€</span>
+            {% if produit.ancien_prix %}
+            <span class="price-old">{{ produit.ancien_prix }}€</span>
+            <span class="price-save">-{{ produit.reduction_pourcent }}%</span>
+            {% endif %}
+          </div>
+          <a class="btn-cart" href="{% url 'shop:produit_detail' produit.slug %}">Choisir la taille</a>
+        </div>
+      </article>
+      {% empty %}
+      <p>Aucun produit trouvé.</p>
+      {% endfor %}
+    </div>
+  </main>
+</div>
+{% endblock %}

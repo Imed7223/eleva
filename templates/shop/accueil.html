@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Accueil — ÉLEVA{% endblock %}
+{% block extra_css %}
+<style>
+.hero{background:linear-gradient(135deg,#1a1208 0%,#2d1f0e 50%,#1a1208 100%);padding:60px 24px;text-align:center;position:relative;overflow:hidden}
+.hero-content{position:relative;max-width:700px;margin:0 auto}
+.hero-eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,62px);color:white;line-height:1.15;margin-bottom:20px}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero p{color:#aaa;font-size:16px;margin-bottom:32px;line-height:1.7}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:white;padding:14px 32px;border-radius:5px;font-weight:500}
+.btn-secondary{border:1px solid rgba(255,255,255,.25);color:white;padding:14px 32px;border-radius:5px}
+.product-grid{max-width:1400px;margin:32px auto;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.product-card{background:white;border-radius:10px;overflow:hidden;border:1px solid var(--gris-clair)}
+.card-img{aspect-ratio:3/4;background:linear-gradient(145deg,#f0ebe3,#e0d5c8);display:flex;align-items:center;justify-content:center;font-size:60px}
+.card-body{padding:14px}
+.card-brand{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gris);margin-bottom:4px}
+.card-name{font-size:14px;font-weight:500;margin-bottom:8px}
+.card-price{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.price-now{font-size:17px;font-weight:500}
+.price-old{font-size:13px;color:var(--gris);text-decoration:line-through}
+.btn-cart{display:block;width:100%;text-align:center;background:var(--noir);color:white;border:none;padding:10px;border-radius:6px;font-size:13px;font-weight:500}
+.section-title{max-width:1400px;margin:32px auto 0;padding:0 24px;font-family:'Playfair Display',serif;font-size:32px}
+</style>
+{% endblock %}
+{% block content %}
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Nouvelle collection printemps-été 2025</div>
+    <h1>Chaussures <em>élégantes</em><br>pour la femme moderne</h1>
+    <p>Des pièces soigneusement sélectionnées — cuir véritable, façonnage artisanal, confort exceptionnel. Livraison rapide partout en France.</p>
+    <div class="hero-btns">
+      <a href="{% url 'shop:catalogue' %}" class="btn-primary">Découvrir la collection</a>
+      <a href="{% url 'shop:catalogue' %}?tri=promotions" class="btn-secondary">Soldes jusqu'à -50%</a>
+    </div>
+  </div>
+</div>
+
+<h2 class="section-title">Sélection boutique</h2>
+<div class="product-grid">
+  {% for produit in produits %}
+  <article class="product-card">
+    <a href="{% url 'shop:produit_detail' produit.slug %}">
+      <div class="card-img">{{ produit.emoji_placeholder }}</div>
+    </a>
+    <div class="card-body">
+      <div class="card-brand">{{ produit.marque.nom }}</div>
+      <div class="card-name">{{ produit.nom }}</div>
+      <div class="card-price">
+        <span class="price-now">{{ produit.prix }}€</span>
+        {% if produit.ancien_prix %}<span class="price-old">{{ produit.ancien_prix }}€</span>{% endif %}
+      </div>
+      <a class="btn-cart" href="{% url 'shop:produit_detail' produit.slug %}">Choisir la taille</a>
+    </div>
+  </article>
+  {% empty %}
+  <p>Aucun produit pour le moment.</p>
+  {% endfor %}
+</div>
+{% endblock %}

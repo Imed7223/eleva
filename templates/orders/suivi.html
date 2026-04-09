@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Suivi de commande — ÉLEVA{% endblock %}
+{% block content %}
+<div style="max-width:900px;margin:50px auto;padding:0 24px">
+  <div style="background:white;border:1px solid var(--gris-clair);border-radius:12px;padding:32px">
+    <h1 style="font-family:'Playfair Display',serif;margin-bottom:12px">Suivi de commande</h1>
+    {% if orders %}
+      {% for order in orders %}
+        <div style="border:1px solid var(--gris-clair);border-radius:8px;padding:20px;margin-bottom:16px">
+          <h3>Commande #{{ order.id }} — {{ order.date|date:"d/m/Y" }}</h3>
+          <p>Statut : {{ order.statut }}</p>
+          <a href="#" style="color:var(--accent)">Voir les détails</a>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>Aucune commande en cours. <a href="{% url 'shop:catalogue' %}">Continuer mes achats</a></p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

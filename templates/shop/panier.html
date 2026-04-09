@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Panier — ÉLEVA{% endblock %}
+{% block extra_css %}
+<style>
+.wrap{max-width:1200px;margin:40px auto;padding:0 24px;display:grid;grid-template-columns:1fr 360px;gap:24px}
+.card{background:white;border:1px solid var(--gris-clair);border-radius:12px;padding:24px}
+.line{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--gris-clair)}
+.img{width:80px;height:90px;background:linear-gradient(145deg,#f0ebe3,#e0d5c8);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:34px}
+.btn{display:block;width:100%;background:var(--noir);color:white;padding:14px;border-radius:7px;text-align:center}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="card">
+    <h1 style="font-family:'Playfair Display',serif;margin-bottom:12px">Mon panier</h1>
+    {% for ligne in lignes %}
+    <div class="line">
+      <div class="img">{{ ligne.emoji }}</div>
+      <div style="flex:1">
+        <div style="font-weight:500">{{ ligne.nom }}</div>
+        <div style="font-size:13px;color:var(--gris)">Pointure {{ ligne.pointure }} · Qté {{ ligne.quantite }}</div>
+        <div style="margin-top:8px;font-weight:500">{{ ligne.line_total }}€</div>
+      </div>
+      <a href="{% url 'cart:supprimer' ligne.id %}">🗑</a>
+    </div>
+    {% empty %}
+    <p>Votre panier est vide.</p>
+    {% endfor %}
+  </div>
+
+  <aside class="card">
+    <h2 style="font-family:'Playfair Display',serif;margin-bottom:16px">Résumé</h2>
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><span>Sous-total</span><strong>{{ subtotal }}€</strong></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><span>Livraison</span><strong>{{ shipping }}€</strong></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:18px;font-size:18px"><span>Total</span><strong>{{ total }}€</strong></div>
+    <a class="btn" href="{% url 'orders:checkout' %}">Commander → Payer en sécurité</a>
+  </aside>
+</div>
+{% endblock %}

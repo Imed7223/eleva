@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ page.titre }} — ÉLEVA{% endblock %}
+{% block content %}
+<div style="max-width:900px;margin:50px auto;padding:0 24px">
+  <article style="background:white;border:1px solid var(--gris-clair);border-radius:12px;padding:32px">
+    {% if page %}
+      <h1 style="font-family:'Playfair Display',serif;margin-bottom:12px">{{ page.titre }}</h1>
+      {% if page.resume %}
+      <p style="margin-bottom:20px;color:var(--gris)">{{ page.resume }}</p>
+      {% endif %}
+      <div style="line-height:1.8;white-space:pre-line">{{ page.contenu }}</div>
+    {% else %}
+      <h1 style="font-family:'Playfair Display',serif;margin-bottom:12px">Page indisponible</h1>
+      <p>Le contenu n’a pas encore été renseigné dans l’administration.</p>
+    {% endif %}
+  </article>
+</div>
+{% endblock %}

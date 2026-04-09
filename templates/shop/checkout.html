@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Checkout — ÉLEVA{% endblock %}
+{% block extra_css %}
+<style>
+.wrap{max-width:1200px;margin:40px auto;padding:0 24px;display:grid;grid-template-columns:1fr 360px;gap:24px}
+.card{background:white;border:1px solid var(--gris-clair);border-radius:12px;padding:24px}
+.form-row{display:grid;gap:8px;margin-bottom:14px}
+.form-row input,.form-row select{padding:12px;border:1px solid var(--gris-clair);border-radius:6px;width:100%}
+.btn{width:100%;background:var(--accent);color:white;border:none;padding:15px;border-radius:7px;font-size:15px;font-weight:500}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="wrap">
+  <form method="post" class="card">
+    {% csrf_token %}
+    <h1 style="font-family:'Playfair Display',serif;margin-bottom:16px">Livraison et paiement</h1>
+    {% for field in form %}
+    <div class="form-row">
+      <label>{{ field.label }}</label>
+      {{ field }}
+    </div>
+    {% endfor %}
+    <button class="btn" type="submit">Confirmer la commande</button>
+  </form>
+
+  <aside class="card">
+    <h2 style="font-family:'Playfair Display',serif;margin-bottom:16px">Votre commande</h2>
+    {% for ligne in lignes %}
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+      <span>{{ ligne.nom }} x{{ ligne.quantite }}</span>
+      <strong>{{ ligne.line_total }}€</strong>
+    </div>
+    {% endfor %}
+    <hr style="margin:16px 0;border:none;border-top:1px solid var(--gris-clair)">
+    <div style="display:flex;justify-content:space-between">
+      <span>Total</span>
+      <strong>{{ total }}€</strong>
+    </div>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}{{ produit.nom }} — ÉLEVA{% endblock %}
+{% block extra_css %}
+<style>
+.wrap{max-width:1200px;margin:40px auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.gallery{background:linear-gradient(145deg,#f0ebe3,#e0d5c8);border-radius:12px;min-height:500px;display:flex;align-items:center;justify-content:center;font-size:90px}
+.info{background:white;border:1px solid var(--gris-clair);border-radius:12px;padding:32px}
+.brand{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--gris)}
+.name{font-family:'Playfair Display',serif;font-size:32px;margin:8px 0 16px}
+.price{font-size:30px;color:var(--accent);margin-bottom:16px}
+.sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0}
+.size{border:1px solid var(--gris-clair);padding:10px;border-radius:6px;text-align:center}
+.btn{width:100%;background:var(--accent);color:white;border:none;padding:15px;border-radius:7px;font-size:15px;font-weight:500}
+.details{font-size:14px;color:var(--gris);line-height:1.8;margin:20px 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div class="gallery">{{ produit.emoji_placeholder }}</div>
+  <div class="info">
+    <div class="brand">{{ produit.marque.nom }}</div>
+    <h1 class="name">{{ produit.nom }}</h1>
+    <div class="price">{{ produit.prix }}€</div>
+    <p>{{ produit.description }}</p>
+
+    <div class="details">
+      <strong>Matière :</strong> {{ produit.matiere.nom }}<br>
+      <strong>Talon :</strong> {{ produit.hauteur_talon_cm|default:'-' }} cm {{ produit.type_talon }}<br>
+      <strong>Semelle :</strong> {{ produit.semelle }}<br>
+      <strong>Fabrication :</strong> {{ produit.fabrication }}<br>
+      <strong>Référence :</strong> {{ produit.reference }}
+    </div>
+
+    <form method="post" action="{% url 'cart:ajouter' %}">
+      {% csrf_token %}
+      <div class="sizes">
+        {% for field in form.pointure_id %}
+        <label class="size">{{ field.tag }} {{ field.choice_label }}</label>
+        {% endfor %}
+      </div>
+      {{ form.quantite }}
+      <button class="btn" type="submit">Ajouter au panier</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
