@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block title %}Mon compte — ÉLEVA{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px; margin: 0 auto; padding: 40px 20px;">
+
+  <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+
+    <!-- Infos personnelles -->
+    <div class="card" style="background: white; padding: 32px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 24px;">
+        Mes informations
+      </h2>
+
+      <div style="display: grid; gap: 16px;">
+        <div>
+          <label>Nom complet</label>
+          <p>{{ user.get_full_name|default:user.username }}</p>
+        </div>
+
+        <div>
+          <label>Email</label>
+          <p>{{ user.email }}</p>
+        </div>
+
+        <div style="margin-top: 24px;">
+          <a href="{% url 'accounts:edit_profile' %}" class="btn-account">
+            Modifier mes informations
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistiques -->
+    <div class="card" style="background: white; padding: 32px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 24px;">
+        Mes commandes
+      </h2>
+
+      <div style="display: grid; gap: 12px;">
+        <div style="display: flex; justify-content: space-between; padding: 16px; background: #f8f9fa; border-radius: 8px;">
+          
+          <div>
+            <div>Total commandes</div>
+            <div style="font-size: 24px; font-weight: 700;">
+              {{ commandes.count }}
+            </div>
+          </div>
+
+          <div>
+            <div>En attente</div>
+            <div>
+              {{ commandes_en_attente }}
+            </div>
+          </div>
+
+        </div>
+
+        <a href="{% url 'orders:mes_commandes' %}" class="btn-account">
+          Voir toutes mes commandes
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Dernières commandes -->
+  <div class="card" style="background: white; padding: 32px; border-radius: 12px;">
+    <h3>Dernières commandes</h3>
+
+    {% if commandes %}
+    <table style="width: 100%; margin-top:20px;">
+      <thead>
+        <tr>
+          <th>Référence</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for commande in commandes|slice:":5" %}
+        <tr>
+          <td><strong>{{ commande.numero }}</strong></td>
+          <td>{{ commande.date|date:"d/m/Y" }}</td>
+          <td>{{ commande.total }}€</td>
+          <td>{{ commande.statut }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p>Aucune commande pour le moment.</p>
+    {% endif %}
+  </div>
+
+  <!-- Logout -->
+  <div style="text-align:center;margin-top:40px;">
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn-account" style="background:red;color:white;">
+        Déconnexion
+      </button>
+    </form>
+  </div>
+
+</div>
+{% endblock %}

@@ -2,11 +2,13 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from cart.utils import add_cart_item, get_cart_items, remove_cart_item
 from shop.models import ProduitPointure
+from decimal import Decimal
 
 
 def panier_detail(request):
     items, subtotal = get_cart_items(request)
     shipping = 0 if subtotal >= 80 or subtotal == 0 else 4.90
+    shipping = Decimal("5.00")  # instead of 5.0
     total = subtotal + shipping
     return render(request, 'shop/panier.html', {
         'lignes': items,

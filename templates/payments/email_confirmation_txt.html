@@ -1,0 +1,9 @@
+Merci pour votre commande.
+
+Commande : #{{ commande.numero }}
+Total : {{ commande.total }} €
+Mode de paiement : {{ commande.get_mode_paiement_display }}
+Statut : {{ commande.get_statut_display }}
+
+Consultez votre commande :
+{{ site_url }}{% url 'boutique:commande_detail' commande.numero %}

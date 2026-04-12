@@ -1,12 +1,16 @@
 from django.urls import path
 from . import views
 
-app_name = 'payments'
+app_name = "paiement"
 
 urlpatterns = [
-    path('test/', views.paiement_test, name='test'),
-    path('stripe/create-checkout-session/', views.create_checkout_session, name='create_checkout_session'),
-    path('stripe/success/', views.stripe_success, name='success'),
-    path('stripe/cancel/', views.stripe_cancel, name='cancel'),
-    path('stripe/webhook/', views.stripe_webhook, name='webhook'),
+    path("stripe/<str:numero>/", views.stripe_checkout, name="stripe_checkout"),
+    path("stripe/webhook/", views.stripe_webhook, name="stripe_webhook"),
+
+    path("paypal/create/<str:numero>/", views.paypal_create_order, name="paypal_create_order"),
+    path("paypal/capture/<str:numero>/", views.paypal_capture, name="paypal_capture_order"),
+
+    path("succes/<str:numero>/", views.paiement_success, name="paiement_success"),
+    path("erreur/", views.paiement_erreur, name="paiement_erreur"),
+    path("erreur/<str:numero>/", views.paiement_erreur, name="paiement_erreur_commande"),
 ]

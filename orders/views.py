@@ -70,6 +70,11 @@ def commande_confirmee(request, numero):
     return render(request, 'shop/commande_confirmee.html', {'commande': commande})
 
 
+
+def commandes_home(request):
+    return render(request, 'orders/home.html')
+
+
 @login_required
 def suivi_commande(request):
     # Remplace par ta vraie logique orders plus tard
@@ -77,4 +82,13 @@ def suivi_commande(request):
     return render(request, 'orders/suivi.html', {
         'orders': orders,
         'title': 'Suivi de commande'
+    })
+
+
+@login_required
+def mes_commandes(request):
+    commandes = Commande.objects.filter(user=request.user)
+
+    return render(request, 'orders/mes_commandes.html', {
+        'commandes': commandes
     })

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Mes commandes</h1>
+
+{% if commandes %}
+  <ul>
+    {% for commande in commandes %}
+      <li>
+        {{ commande.numero }} — {{ commande.statut }} — {{ commande.total }}€
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Aucune commande pour le moment.</p>
+{% endif %}
+
+{% endblock %}

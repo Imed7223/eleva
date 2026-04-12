@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmation de commande</title>
+</head>
+<body style="margin:0;padding:0;background:#f9f6f1;font-family:Arial,sans-serif;color:#111;">
+    <div style="max-width:640px;margin:0 auto;padding:32px 16px;">
+        <div style="background:#fff;border:1px solid #e8e4de;border-radius:12px;padding:28px;">
+            <h1 style="font-family:Georgia,serif;font-size:30px;margin:0 0 16px;">Merci pour votre commande</h1>
+            <p style="font-size:15px;line-height:1.7;margin:0 0 18px;">
+                Votre commande <strong>#{{ commande.numero }}</strong> a bien été enregistrée.
+            </p>
+
+            <div style="background:#f9f6f1;border:1px solid #e8e4de;border-radius:10px;padding:18px;margin-bottom:22px;">
+                <p style="margin:0 0 8px;"><strong>Total :</strong> {{ commande.total }} €</p>
+                <p style="margin:0 0 8px;"><strong>Mode de paiement :</strong> {{ commande.get_mode_paiement_display }}</p>
+                <p style="margin:0;"><strong>Statut :</strong> {{ commande.get_statut_display }}</p>
+            </div>
+
+            <p style="font-size:14px;line-height:1.7;margin:0 0 22px;color:#666;">
+                Vous pouvez consulter votre commande et suivre son traitement depuis votre espace client.
+            </p>
+
+            <a href="{{ site_url }}{% url 'boutique:commande_detail' commande.numero %}"
+               style="display:inline-block;background:#111;color:#fff;text-decoration:none;padding:12px 18px;border-radius:8px;font-size:14px;">
+                Voir ma commande
+            </a>
+        </div>
+    </div>
+</body>
+</html>

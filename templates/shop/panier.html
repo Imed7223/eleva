@@ -34,7 +34,15 @@
     <div style="display:flex;justify-content:space-between;margin-bottom:10px"><span>Sous-total</span><strong>{{ subtotal }}€</strong></div>
     <div style="display:flex;justify-content:space-between;margin-bottom:10px"><span>Livraison</span><strong>{{ shipping }}€</strong></div>
     <div style="display:flex;justify-content:space-between;margin-bottom:18px;font-size:18px"><span>Total</span><strong>{{ total }}€</strong></div>
-    <a class="btn" href="{% url 'orders:checkout' %}">Commander → Payer en sécurité</a>
+    {% if commande and commande.numero %}
+  <a class="btn" href="{% url 'paiement:stripe_checkout' commande.numero %}">
+    Commander → Payer en sécurité
+  </a>
+{% else %}
+  <a class="btn disabled" href="#">
+    Créez une commande d'abord
+  </a>
+{% endif %}
   </aside>
 </div>
 {% endblock %}
